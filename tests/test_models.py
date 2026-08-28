@@ -3,7 +3,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from pydaze.models import (
@@ -11,7 +11,6 @@ from pydaze.models import (
     _parse_datetime,
     _safe_float,
 )
-
 
 # Synthetic data
 
@@ -182,7 +181,7 @@ class TestParseDatetime:
         assert isinstance(result, datetime)
 
     def test_already_datetime(self) -> None:
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         result = _parse_datetime(now)
         assert result is now
 

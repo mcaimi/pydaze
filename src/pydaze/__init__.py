@@ -27,13 +27,6 @@ except ImportError as e:
 
 # export symbols from library
 __all__ = [
-    "ApiAuthError",
-    "ApiError",
-    "AuthError",
-    "CognitoAuthError",
-    "DazeApiClient",
-    "DazeAuthClient",
-    "DazeCognitoAuthClient",
     "API_BASE_URL",
     "CLIENT_ID",
     "COGNITO_BASE_URL",
@@ -41,6 +34,13 @@ __all__ = [
     "COGNITO_REGION",
     "DEFAULT_TOKEN_EXPIRY_BUFFER",
     "REDIRECT_URI",
+    "ApiAuthError",
+    "ApiError",
+    "AuthError",
+    "CognitoAuthError",
+    "DazeApiClient",
+    "DazeAuthClient",
+    "DazeCognitoAuthClient",
     "Evse",
     "Network",
     "RechargeSession",

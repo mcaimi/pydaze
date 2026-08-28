@@ -3,11 +3,13 @@
 from __future__ import annotations
 
 import logging
+from datetime import UTC
 from typing import Any
 
 from aiohttp import ClientSession
 from aiohttp.client_exceptions import ClientError
 
+from .auth import AuthError, DazeAuthClient
 from .const import API_BASE_URL, COGNITO_BASE_URL
 from .models import (
     Evse,
@@ -17,7 +19,6 @@ from .models import (
     SetMaxChargingCurrentRequest,
     SocketRemoteInfo,
 )
-from .auth import AuthError, DazeAuthClient
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -195,9 +196,9 @@ class DazeApiClient:
         self, network_uid: str, limit: int = 1000
     ) -> list[RechargeSession]:
         """Fetch recharge session history for a network."""
-        from datetime import datetime, timezone
+        from datetime import datetime
 
-        now = datetime.now(timezone.utc)
+        now = datetime.now(UTC)
         timestamp = now.isoformat(timespec="milliseconds").replace("+00:00", "Z")
 
         url = (

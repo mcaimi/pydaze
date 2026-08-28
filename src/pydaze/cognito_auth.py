@@ -13,8 +13,8 @@ from typing import Any
 from aiohttp import ClientSession
 from aiohttp.client_exceptions import ClientError
 
-from .const import CLIENT_ID, COGNITO_IDP_URL
 from .auth import AuthError, DazeAuthClient
+from .const import CLIENT_ID, COGNITO_IDP_URL
 
 _LOGGER = logging.getLogger(__name__)
 

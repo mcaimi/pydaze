@@ -3,9 +3,8 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
-
 
 # ------------------------------------------------------------------
 # Response models — GET endpoints
@@ -205,26 +204,20 @@ class SocketRemoteInfo:
             max_external_charging_current_in_milli_amps=_safe_int(
                 _pick("maxExternalChargingCurrentInMilliAmps")
             ),
-            last_max_charging_current=_safe_int(
-                _pick("lastMaxChargingCurrent")
-            ),
+            last_max_charging_current=_safe_int(_pick("lastMaxChargingCurrent")),
             eco_mode_enabled=data.get("ecoModeEnabled"),
             operation_mode=_safe_int(data.get("operationMode")),
             next_scheduled_charge=_parse_datetime(
-                schedule.get("nextScheduledCharge")
-                or data.get("nextScheduledCharge")
+                schedule.get("nextScheduledCharge") or data.get("nextScheduledCharge")
             ),
             scheduled_charge_time=_parse_datetime(
-                schedule.get("scheduledChargeTime")
-                or data.get("scheduledChargeTime")
+                schedule.get("scheduledChargeTime") or data.get("scheduledChargeTime")
             ),
             scheduled_start=_parse_datetime(
-                schedule.get("scheduledStart")
-                or data.get("scheduledStart")
+                schedule.get("scheduledStart") or data.get("scheduledStart")
             ),
             schedule_time=_parse_datetime(
-                schedule.get("scheduleTime")
-                or data.get("scheduleTime")
+                schedule.get("scheduleTime") or data.get("scheduleTime")
             ),
             active=data.get("active"),
             is_paused=data.get("isPaused"),
@@ -294,17 +287,15 @@ class RechargeSession:
             start_time=_parse_datetime(data.get("startDate")),
             end_time=_parse_datetime(data.get("endDate")),
             energy_wh=_safe_float(
-                data.get("totEnergy") if "totEnergy" in data
-                else data.get("energyInWh")
+                data.get("totEnergy") if "totEnergy" in data else data.get("energyInWh")
             ),
             cost=_safe_float(
-                data.get("computedEnergyCost") if "computedEnergyCost" in data
+                data.get("computedEnergyCost")
+                if "computedEnergyCost" in data
                 else data.get("totalCost")
             ),
             currency=currency,
-            evse_serial=(
-                data.get("serialNumber") or data.get("evseSerialNumber")
-            ),
+            evse_serial=(data.get("serialNumber") or data.get("evseSerialNumber")),
             average_power=_safe_float(data.get("averagePow")),
             charge_time=data.get("chargeTime"),
             computed_energy_cost_mul_by_thousand=_safe_int(
@@ -348,10 +339,10 @@ def _parse_datetime(value: Any) -> datetime | None:
     if isinstance(value, datetime):
         return value
     if isinstance(value, (int, float)):
-        return datetime.fromtimestamp(value, tz=timezone.utc)
+        return datetime.fromtimestamp(value, tz=UTC)
 
     try:
-        return datetime.fromisoformat(str(value).replace("Z", "+00:00"))
+        return datetime.fromisoformat(str(value))
     except (ValueError, TypeError):
         pass
 
