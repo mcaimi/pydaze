@@ -25,11 +25,11 @@ jobs:
 
       - name: Ruff Linting
         run: |
-          uv run ruff check custom_components/daze/
+          uv run ruff check src/pydaze
 
       - name: Run Type Checking
         run: |
-          uv run pyright custom_components/daze/
+          uv run pyright src/pydaze
 
       - name: Run tests
         run: uv run pytest tests/
